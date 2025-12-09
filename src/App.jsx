@@ -11,12 +11,16 @@ import Contact from "./components/Contact";
 import Update from "./components/Update";
 import { useDispatch } from "react-redux";
 import { asyncgetrecipies } from "./store/actions/recipeActions";
+import { setFavorites } from "./store/reducers/recipeSlice";
 
 const App = () => {
     const dispatch = useDispatch();
 
     useEffect(() => {
         dispatch(asyncgetrecipies());
+        const storedFavs =
+            JSON.parse(localStorage.getItem("favorites")) || [];
+        dispatch(setFavorites(storedFavs));
     }, []);
 
     return (

@@ -2,24 +2,48 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import { asyncgetrecipies } from "../store/actions/recipeActions";
+import { setFavorites } from "../store/reducers/recipeSlice";
 
 const Details = () => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
 
     const params = useParams();
-    const { recipes } = useSelector((state) => state.recipeReducer);
+    const { recipes, favorites } = useSelector((state) => state.recipeReducer);
     const recipe = recipes.find((r) => r.id == params.id);
+    const isFavorite = recipe
+        ? favorites.some((f) => f.id === recipe.id)
+        : false;
 
     const DeleteHandler = () => {
-        localStorage.setItem(
-            "recipes",
-            JSON.stringify(recipes.filter((r) => r.id != params.id))
-        );
+        const remainingRecipes = recipes.filter((r) => r.id != params.id);
+        const remainingFavorites = favorites.filter((f) => f.id != params.id);
+
+        localStorage.setItem("recipes", JSON.stringify(remainingRecipes));
+        localStorage.setItem("favorites", JSON.stringify(remainingFavorites));
+
+        dispatch(setFavorites(remainingFavorites));
         dispatch(asyncgetrecipies());
         toast.success("Recipe Deleted Successfully!");
 
         navigate("/recipes");
+    };
+
+    const handleFavorite = () => {
+        if (!recipe) return;
+        if (isFavorite) return;
+        const updated = [...favorites, recipe];
+        localStorage.setItem("favorites", JSON.stringify(updated));
+        dispatch(setFavorites(updated));
+        toast.success("Added to favorites!");
+    };
+
+    const handleRemoveFavorite = () => {
+        if (!recipe) return;
+        const updated = favorites.filter((f) => f.id !== recipe.id);
+        localStorage.setItem("favorites", JSON.stringify(updated));
+        dispatch(setFavorites(updated));
+        toast.info("Removed from favorites");
     };
 
     return recipe ? (
@@ -45,6 +69,27 @@ const Details = () => {
                         >
                             Delete
                         </button>
+                    </div>
+                    <div className="flex justify-center gap-4">
+                        <button
+                            onClick={handleFavorite}
+                            disabled={isFavorite}
+                            className={`px-5 py-2 rounded-md border duration-150 ${
+                                isFavorite
+                                    ? "border-green-200 bg-green-50 text-green-600 cursor-not-allowed"
+                                    : "border-green-500 text-green-700 hover:bg-green-50"
+                            }`}
+                        >
+                            {isFavorite ? "In favorites" : "Add to favorites"}
+                        </button>
+                        {isFavorite && (
+                            <button
+                                onClick={handleRemoveFavorite}
+                                className="px-5 py-2 rounded-md border border-red-400 text-red-500 hover:bg-red-50 duration-150"
+                            >
+                                Remove
+                            </button>
+                        )}
                     </div>
                 </div>
                 <div className="desc w-[50%] px-[5%] py-[3%] overflow-auto">

@@ -14,9 +14,8 @@ const Footer = () => {
                     <div className="">
                         <h1 className="text-xl">Quality Food</h1>
                         <p className="text-sm text-zinc-400">
-                            Lorem ipsum dolor, sit amet consectetur adipisicing
-                            elit. Deleniti nesciunt sit in? Consectetur, illum
-                            ipsum!
+                            Chef-tested dishes curated for weeknights and
+                            weekends, so every plate stays fresh and flavorful.
                         </p>
                     </div>
                 </div>
@@ -26,9 +25,8 @@ const Footer = () => {
                     <div className="">
                         <h1 className="text-xl">Cook like a Chef</h1>
                         <p className="text-sm text-zinc-400">
-                            Lorem ipsum dolor, sit amet consectetur adipisicing
-                            elit. Deleniti nesciunt sit in? Consectetur, illum
-                            ipsum!
+                            Step-by-step methods, timers, and tips that help you
+                            nail restaurant-style results at home.
                         </p>
                     </div>
                 </div>
@@ -38,9 +36,8 @@ const Footer = () => {
                         <h1 className="text-xl">Ingredients</h1>
 
                         <p className="text-sm text-zinc-400">
-                            Lorem ipsum dolor, sit amet consectetur adipisicing
-                            elit. Deleniti nesciunt sit in? Consectetur, illum
-                            ipsum!
+                            Clear ingredient lists with quantities, swaps, and
+                            notes so you never guess mid-cook.
                         </p>
                     </div>
                 </div>
@@ -49,9 +46,8 @@ const Footer = () => {
                     <div className="">
                         <h1 className="text-xl">Easy Recipe</h1>
                         <p className="text-sm text-zinc-400">
-                            Lorem ipsum dolor, sit amet consectetur adipisicing
-                            elit. Deleniti nesciunt sit in? Consectetur, illum
-                            ipsum!
+                            Quick filters for prep time and difficulty keep
+                            weekday cooking simple and fun.
                         </p>
                     </div>
                 </div>
@@ -60,9 +56,8 @@ const Footer = () => {
                     <div className="">
                         <h1 className="text-xl">Serve Hot</h1>
                         <p className="text-sm text-zinc-400">
-                            Lorem ipsum dolor, sit amet consectetur adipisicing
-                            elit. Deleniti nesciunt sit in? Consectetur, illum
-                            ipsum!
+                            Finish strong with plating cues and serving temps
+                            so every recipe lands at its best.
                         </p>
                     </div>
                 </div>
